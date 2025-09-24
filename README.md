@@ -1,75 +1,103 @@
-# React + TypeScript + Vite
+# 🎥 Overlay UI for Livestream
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Một bộ giao diện nhẹ, đẹp mắt và dễ tùy chỉnh cho các overlay phổ biến trong livestream: **Donate**, **Livechat**, và **Superchat**. Phù hợp với OBS, Streamlabs, hoặc tích hợp trực tiếp vào web.
 
-Currently, two official plugins are available:
+## 📁 Cấu trúc thư mục
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+README.md
+src
+├── donate.css
+├── livechat.css
+├── superchat.css
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## ✨ Tính năng
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Thiết kế responsive, hiện đại
+- Dễ tích hợp vào hệ thống livestream
+- Tối ưu cho hiệu suất và hiển thị rõ ràng
+- Hỗ trợ avatar, tên người dùng, tin nhắn và giá trị donate/superchat
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 💬 Livechat Overlay (`livechat.css`)
+
+Hiển thị tin nhắn từ người xem với avatar, tên và nội dung.
+
+**Cấu trúc HTML mẫu:**
+
+```html
+<div id="livechatContainer">
+  <span id="livechatInfo">
+    <div id="livechatAvatar">
+      <span data-slot="avatar">KK</span>
+      <span class="absolute">✔️</span>
+    </div>
+    <h2 id="livechatName">Test</h2>
+  </span>
+  <p id="livechatComment">Lorem ipsum dolor sit amet consectetur.</p>
+</div>
 ```
+
+---
+
+## 🌟 Superchat Overlay (`superchat.css`)
+
+Hiển thị Superchat với avatar, tên người dùng, số tiền và tin nhắn.
+
+**Cấu trúc HTML mẫu:**
+
+```html
+<div id="superchatContainer">
+  <div id="superchatInfoContainer">
+    <span data-slot="avatar">KK</span>
+    <div id="superchatInfo">
+      <span>Test</span>
+      <span>$100.00</span>
+    </div>
+  </div>
+  <div>
+    <p id="superchatComment">Lorem ipsum dolor sit amet consectetur.</p>
+  </div>
+</div>
+```
+
+---
+
+## 🎁 Donate Overlay (`donate.css`)
+
+Hiển thị donate với emoji, tên người donate và lời nhắn.
+
+**Cấu trúc HTML mẫu:**
+
+```html
+<div id="donateContainer">
+  <div id="donateEmoij">🎉</div>
+  <div id="donateName">Test</div>
+  <div id="donateMessage">Lorem ipsum dolor sit amet consectetur.</div>
+</div>
+```
+
+---
+
+Chắc chắn rồi! Dưới đây là phiên bản viết lại bằng Markdown, rõ ràng và chuyên nghiệp hơn để đưa vào phần hướng dẫn trong file `README.md`:
+
+---
+
+## 🛠️ Hướng dẫn sử dụng
+
+Để sử dụng các overlay trong OBS hoặc phần mềm livestream khác:
+
+1. **Tuỳ chỉnh giao diện theo ý muốn**  
+   Bạn có thể chỉnh sửa màu sắc, font chữ, hiệu ứng chuyển động (animation), kích thước hoặc bố cục trong các file CSS:  
+   - `donate.css`  
+   - `livechat.css`  
+   - `superchat.css`
+
+2. **Tích hợp vào OBS**  
+   - Mở OBS Studio  
+   - Thêm một nguồn mới: **Browser Source**  
+   - Dán đường dẫn HTML của overlay bạn đang sử dụng  
+   - Trong phần **CSS tùy chỉnh**, dán đoạn mã CSS đã chỉnh sửa từ các file trên  
+   - Nhấn OK để áp dụng
