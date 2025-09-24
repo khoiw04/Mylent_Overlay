@@ -1,0 +1,67 @@
+/* Hãy copy cả phần Body khi LiveStream */
+/* body {
+    color: white; 
+    margin: 0px auto;
+    overflow: hidden;
+    font-size: 1.25rem;
+    padding-inline: 0.5rem; 
+    background-color: hsla(0, 0%, 0%, 0.2);
+} */
+
+/* YouTube LiveChat */
+#livechatContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: linear-gradient(to bottom right, #ffffff, #f1f1f1);
+  border-radius: 12px;
+  max-width: 420px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+}
+
+#livechatInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#livechatAvatar {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+#livechatAvatar [data-slot="avatar"] {
+  background-color: #888;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+}
+
+#livechatAvatar .absolute {
+  background-color: #4caf50;
+  border-radius: 50%;
+}
+
+#livechatName {
+  font-size: 17px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+#livechatComment {
+  font-size: 15px;
+  color: #444;
+  margin-left: 38px;
+  line-height: 1.5;
+}
